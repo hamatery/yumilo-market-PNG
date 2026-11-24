@@ -148,7 +148,7 @@
               <span class="text-xs text-gray-400">#1</span>
             </div>
             <div class="py-3 flex justify-center">
-              <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=300&q=80" alt="Poultry" class="h-24 object-contain">
+              <div aria-label="Broiler feed and chicks" class="h-24 flex items-center justify-center text-5xl" role="img">🌾🐣</div>
             </div>
             <div>
               <h4 class="text-xs font-bold text-gray-800">Broiler Feed & Chicks</h4>
@@ -439,7 +439,7 @@
     const mockProducts = [
       { id: 1, name: 'Rice - 5kg', category: 'Food', price: 85.00, minOrder: '1 piece', verified: true, img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80' },
       { id: 2, name: 'Cooking Oil - 1L', category: 'Food', price: 120.00, minOrder: '2 pieces', verified: true, img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80' },
-      { id: 3, name: 'Zamhatch Broiler Feed', category: 'Agriculture', price: 380.00, minOrder: '5 bags', verified: true, img: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=400&q=80' },
+      { id: 3, name: 'Zamhatch Broiler Feed', category: 'Agriculture', price: 380.00, minOrder: '5 bags', verified: true, img: '' },
       { id: 4, name: 'School Backpack', category: 'Fashion', price: 450.00, minOrder: '1 piece', verified: false, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80' },
       { id: 5, name: 'Kitchen Kettle', category: 'Home', price: 680.00, minOrder: '1 piece', verified: true, img: 'https://images.unsplash.com/photo-1594213813735-86d1b73e351d?auto=format&fit=crop&w=400&q=80' },
       { id: 6, name: 'Smart LED TV 32"', category: 'Electronics', price: 2850.00, minOrder: '1 piece', verified: true, img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=400&q=80' },
@@ -668,7 +668,7 @@
       grid.innerHTML = products.map(p => `
         <div class="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-3.5 flex flex-col justify-between space-y-3 hover:shadow-md transition">
           <div class="h-32 bg-[#faf8f5] rounded-xl overflow-hidden flex items-center justify-center p-2 relative">
-            <img src="${p.img}" alt="${p.name}" class="h-full object-contain">
+            ${p.img ? `<img src="${p.img}" alt="${p.name}" class="h-full object-contain">` : `<div role="img" aria-label="Broiler feed" class="text-5xl">🌾</div>`}
             ${p.verified ? '<span class="absolute top-2 left-2 bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-md">Verified</span>' : ''}
           </div>
           <div class="space-y-1">
